@@ -1,1077 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Peilin Hao - Personal Website</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        :root {
-            --bg-primary: #ffffff;
-            --bg-secondary: #f7f7f8;
-            --bg-card: #ffffff;
-            --text-primary: #1a1a1a;
-            --text-secondary: #6b7280;
-            --border-color: #e5e7eb;
-            --accent-color: #2563eb;
-            --accent-hover: #1d4ed8;
-            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-        }
-
-        [data-theme="dark"] {
-            --bg-primary: #111827;
-            --bg-secondary: #1f2937;
-            --bg-card: #1f2937;
-            --text-primary: #f3f4f6;
-            --text-secondary: #9ca3af;
-            --border-color: #374151;
-            --accent-color: #60a5fa;
-            --accent-hover: #3b82f6;
-            --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            min-height: 100vh;
-        }
-
-        /* Header */
-        .header {
-            background: var(--bg-primary);
-            border-bottom: 1px solid var(--border-color);
-            padding: 1rem 2rem;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 1.75rem;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--accent-color);
-        }
-
-        .theme-toggle {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            width: 36px;
-            height: 36px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: var(--text-secondary);
-            font-size: 1rem;
-            transition: all 0.2s;
-        }
-
-        .theme-toggle:hover {
-            color: var(--accent-color);
-            border-color: var(--accent-color);
-        }
-
-        /* Main Container */
-        .container {
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 3rem 2rem;
-        }
-
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            padding: 4rem 0 3rem;
-            border-bottom: 1px solid var(--border-color);
-            margin-bottom: 3rem;
-        }
-
-        .hero-hi {
-            font-size: 1.05rem;
-            color: var(--text-secondary);
-            margin-bottom: 0.35rem;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero .subtitle {
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-        }
-
-        .hero-contact {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .hero-contact a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.95rem;
-            transition: color 0.2s;
-        }
-
-        .hero-contact a:hover {
-            color: var(--accent-color);
-        }
-
-        /* Sections */
-        .section {
-            margin-bottom: 3rem;
-        }
-
-        .section-title {
-            font-size: 1.4rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            color: var(--text-primary);
-        }
-
-        .section-title i {
-            color: var(--accent-color);
-            font-size: 1.2rem;
-        }
-
-        .section-desc {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            margin-bottom: 1.25rem;
-        }
-
-        /* About Card */
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 1rem;
-            box-shadow: var(--shadow);
-        }
-
-        .info-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-            padding: 0.875rem 0;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .info-item:last-child {
-            border-bottom: none;
-        }
-
-        .info-icon {
-            width: 32px;
-            height: 32px;
-            background: var(--bg-secondary);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent-color);
-            flex-shrink: 0;
-        }
-
-        .info-content h3 {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 0.2rem;
-        }
-
-        .info-content p {
-            color: var(--text-secondary);
-            font-size: 0.92rem;
-        }
-
-        /* Resource Grid */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1rem;
-        }
-
-        .resource-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1.25rem;
-            text-decoration: none;
-            color: inherit;
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-            transition: all 0.2s;
-            box-shadow: var(--shadow);
-        }
-
-        .resource-card:hover {
-            border-color: var(--accent-color);
-            box-shadow: var(--shadow-lg);
-            transform: translateY(-2px);
-        }
-
-        .resource-card:hover .resource-icon {
-            background: var(--accent-color);
-            color: #ffffff;
-        }
-
-        .resource-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--bg-secondary);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent-color);
-            font-size: 1.1rem;
-            flex-shrink: 0;
-            transition: all 0.2s;
-        }
-
-        .resource-content {
-            flex: 1;
-        }
-
-        .resource-title {
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 0.25rem;
-            font-size: 0.97rem;
-        }
-
-        .resource-desc {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            line-height: 1.4;
-        }
-
-        /* Tag badge */
-        .tag {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 0.2rem 0.6rem;
-            border-radius: 999px;
-            margin-top: 0.5rem;
-            letter-spacing: 0.01em;
-        }
-
-        .tag-blue  { background: #dbeafe; color: #1e40af; }
-        .tag-purple{ background: #ede9fe; color: #5b21b6; }
-        .tag-green { background: #d1fae5; color: #065f46; }
-        .tag-orange{ background: #ffedd5; color: #92400e; }
-        .tag-red   { background: #fee2e2; color: #991b1b; }
-        .tag-new   { background: linear-gradient(135deg, #667eea, #764ba2); color: #ffffff; }
-
-        [data-theme="dark"] .tag-blue   { background: #1e3a8a; color: #bfdbfe; }
-        [data-theme="dark"] .tag-purple { background: #4c1d95; color: #ddd6fe; }
-        [data-theme="dark"] .tag-green  { background: #064e3b; color: #a7f3d0; }
-        [data-theme="dark"] .tag-orange { background: #78350f; color: #fed7aa; }
-        [data-theme="dark"] .tag-red    { background: #7f1d1d; color: #fecaca; }
-
-        /* Section count pill */
-        .count-pill {
-            font-size: 0.75rem;
-            font-weight: 600;
-            background: var(--bg-secondary);
-            color: var(--text-secondary);
-            border: 1px solid var(--border-color);
-            padding: 0.1rem 0.55rem;
-            border-radius: 999px;
-        }
-
-        /* Featured banner */
-        .featured-banner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 16px;
-            padding: 1.75rem 2rem;
-            color: #ffffff;
-            margin-bottom: 3rem;
-            box-shadow: var(--shadow-lg);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .featured-banner::after {
-            content: "🚀";
-            position: absolute;
-            right: -6px;
-            bottom: -20px;
-            font-size: 7rem;
-            opacity: 0.14;
-            transform: rotate(-15deg);
-            pointer-events: none;
-        }
-
-        .featured-label {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.22);
-            padding: 0.25rem 0.75rem;
-            border-radius: 999px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            margin-bottom: 0.6rem;
-        }
-
-        .featured-banner h3 { font-size: 1.5rem; margin-bottom: 0.35rem; }
-        .featured-banner p { font-size: 0.95rem; opacity: 0.92; max-width: 560px; }
-
-        .featured-actions {
-            display: flex;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-            position: relative;
-            z-index: 1;
-        }
-
-        .btn-featured {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: #ffffff;
-            color: #5b21b6;
-            font-weight: 600;
-            font-size: 0.9rem;
-            padding: 0.6rem 1.1rem;
-            border-radius: 10px;
-            text-decoration: none;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .btn-featured:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-        }
-
-        .btn-featured.btn-outline {
-            background: transparent;
-            color: #ffffff;
-            border: 1.5px solid rgba(255, 255, 255, 0.7);
-        }
-
-        /* Scroll reveal */
-        .reveal {
-            opacity: 0;
-            transform: translateY(14px);
-            transition: opacity 0.5s ease, transform 0.5s ease;
-        }
-
-        .reveal.in {
-            opacity: 1;
-            transform: none;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .reveal {
-                opacity: 1;
-                transform: none;
-                transition: none;
-            }
-        }
-
-        /* Back to top */
-        .back-to-top {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: var(--accent-color);
-            color: #fff;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            box-shadow: var(--shadow-lg);
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s;
-            z-index: 99;
-        }
-
-        .back-to-top.visible {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .back-to-top:hover {
-            background: var(--accent-hover);
-            transform: translateY(-2px);
-        }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            padding: 2.5rem 2rem;
-            border-top: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-            margin-top: 2rem;
-        }
-
-        /* Search */
-        .search-wrap { position: relative; }
-        .search-input {
-            padding: 6px 14px 6px 34px;
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            font-size: 0.875rem;
-            width: 200px;
-            background: var(--bg-secondary);
-            color: var(--text-primary);
-            outline: none;
-            transition: width .2s, border-color .2s;
-        }
-        .search-input:focus { width: 260px; border-color: var(--accent-color); }
-        .search-icon {
-            position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
-            color: var(--text-secondary); font-size: 13px; pointer-events: none;
-        }
-        .search-results {
-            position: absolute; top: calc(100% + 6px); right: 0;
-            background: var(--bg-card); border: 1px solid var(--border-color);
-            border-radius: 10px; box-shadow: var(--shadow-lg);
-            width: 320px; max-height: 380px; overflow-y: auto; z-index: 200;
-            display: none;
-        }
-        .search-results.open { display: block; }
-        .search-result-item {
-            display: block; padding: 10px 14px; text-decoration: none;
-            color: var(--text-primary); border-bottom: 1px solid var(--border-color);
-            transition: background .15s;
-        }
-        .search-result-item:last-child { border-bottom: none; }
-        .search-result-item:hover { background: var(--bg-secondary); }
-        .sr-title { font-weight: 600; font-size: .9rem; }
-        .sr-desc { font-size: .8rem; color: var(--text-secondary); margin-top: 2px; }
-        .sr-tag { font-size: .72rem; background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 999px; margin-left: 6px; }
-        [data-theme="dark"] .sr-tag { background: #1e3a8a; color: #bfdbfe; }
-        .no-results { padding: 14px; text-align: center; color: var(--text-secondary); font-size:.875rem; }
-
-        /* Progress Dashboard */
-        .progress-section { margin-bottom: 3rem; }
-        .progress-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .75rem; }
-        .progress-card {
-            background: var(--bg-card); border: 1px solid var(--border-color);
-            border-radius: 10px; padding: 1rem; box-shadow: var(--shadow);
-            text-decoration: none; color: inherit; transition: all .2s;
-        }
-        .progress-card:hover { border-color: var(--accent-color); transform: translateY(-1px); }
-        .progress-card-title { font-size: .88rem; font-weight: 600; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
-        .progress-check { color: #065f46; font-size: 1rem; }
-        .progress-date { font-size: .75rem; color: var(--text-secondary); }
-        .progress-bar-wrap { background: var(--border-color); border-radius: 999px; height: 5px; margin-top: 8px; }
-        .progress-bar-fill { background: var(--accent-color); height: 5px; border-radius: 999px; transition: width .4s; }
-        .progress-summary { font-size: .85rem; color: var(--text-secondary); margin-bottom: 1rem; }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                gap: 0.75rem;
-            }
-
-            .nav-links {
-                gap: 1rem;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            .hero h1 {
-                font-size: 2.25rem;
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peilin Hao | Senior Software Engineer</title>
+  <meta name="description" content="Peilin Hao is a Seattle-based Senior Software Engineer at Microsoft with 10+ years across Microsoft and Amazon, building distributed systems, cloud infrastructure, and AI developer tools.">
+  <link rel="canonical" href="https://haopeilin.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Peilin Hao | Senior Software Engineer">
+  <meta property="og:description" content="Distributed systems, cloud infrastructure, and AI developer tools. Explore my work at Microsoft and Amazon, and view my resume.">
+  <meta property="og:url" content="https://haopeilin.github.io/">
+  <meta property="og:image" content="https://haopeilin.github.io/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Peilin Hao — Distributed systems. Production AI tooling. Microsoft · Previously Amazon.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/markdown" href="profile.md" title="Peilin Hao professional profile">
+  <link rel="describedby" href="llms.txt" type="text/plain">
+  <meta name="theme-color" content="#f7f8fa">
+  <link rel="stylesheet" href="profile.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Peilin Hao",
+    "url": "https://haopeilin.github.io/",
+    "jobTitle": "Senior Software Engineer",
+    "description": "Software engineer with 10+ years at Microsoft and Amazon building distributed systems, cloud infrastructure, and AI developer tools.",
+    "email": "mailto:haopeilin.seu@gmail.com",
+    "homeLocation": {"@type": "Place", "name": "Seattle, WA"},
+    "worksFor": {"@type": "Organization", "name": "Microsoft"},
+    "alumniOf": [
+      {"@type": "CollegeOrUniversity", "name": "Dartmouth College"},
+      {"@type": "CollegeOrUniversity", "name": "Southeast University"}
+    ],
+    "sameAs": ["https://www.linkedin.com/in/peilinhao/", "https://github.com/haopeilin"],
+    "knowsAbout": ["Distributed systems", "Capacity engineering", "Azure", "AI developer tools", "LLM agent evaluation", "Performance optimization"],
+    "subjectOf": {"@type": "DigitalDocument", "name": "Peilin Hao Resume", "url": "https://haopeilin.github.io/peilin-hao-resume.pdf", "encodingFormat": "application/pdf"}
+  }
+  </script>
 </head>
-
 <body>
-    <header class="header">
-        <div class="header-content">
-            <a href="index.html" class="logo">Peilin Hao</a>
-            <nav class="nav-links">
-                <a href="#about">About</a>
-                <a href="#coding">Coding</a>
-                <a href="#sysdesign">System Design</a>
-                <a href="#writing">Writing</a>
-                <a href="#docs">Docs</a>
-                <a href="#news">News</a>
-                <a href="https://github.com/haopeilin" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/peilinhao/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
-                    <i class="fas fa-moon"></i>
-                </button>
-                <div class="search-wrap">
-                    <i class="fas fa-search search-icon"></i>
-                    <input class="search-input" type="text" id="siteSearch" placeholder="Search..." autocomplete="off"
-                        oninput="onSearch(this.value)" onblur="setTimeout(()=>closeSearch(),150)">
-                    <div class="search-results" id="searchResults"></div>
-                </div>
-            </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Peilin Hao home"><span class="monogram">PH</span> Peilin Hao</a>
+    <nav aria-label="Main navigation">
+      <a href="#experience">Experience</a>
+      <a href="learning.html">Learning Library</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-resume" href="peilin-hao-resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">Peilin Hao · Seattle, WA</p>
+        <h1 id="intro-title">Distributed systems.<br><span>Production AI tooling.</span></h1>
+        <p class="intro">Senior Software Engineer at <strong>Microsoft</strong>, previously <strong>Amazon</strong>. I bring 10+ years of experience building cloud infrastructure and tools for engineers, from SharePoint compute to AI code review and evaluation.</p>
+        <div class="actions">
+          <a class="button primary" href="peilin-hao-resume.pdf" target="_blank" rel="noopener">View resume <span aria-hidden="true">↗</span></a>
+          <a class="button" href="mailto:haopeilin.seu@gmail.com">Contact me <span aria-hidden="true">↗</span></a>
         </div>
-    </header>
-
-    <main class="container">
-
-        <!-- Hero -->
-        <section class="hero" id="about">
-            <p class="hero-hi">👋 Hi there, I'm</p>
-            <h1>Peilin Hao</h1>
-            <p class="subtitle">Senior Software Engineer at Microsoft</p>
-            <div class="hero-contact">
-                <a href="mailto:haopeilin.seu@gmail.com">
-                    <i class="fas fa-envelope"></i>
-                    haopeilin.seu@gmail.com
-                </a>
-                <a href="https://www.linkedin.com/in/peilinhao/" target="_blank">
-                    <i class="fab fa-linkedin"></i>
-                    LinkedIn
-                </a>
-                <a href="https://github.com/haopeilin" target="_blank">
-                    <i class="fab fa-github"></i>
-                    GitHub
-                </a>
-            </div>
-        </section>
-
-        <!-- Featured: newest addition -->
-        <div class="featured-banner">
-            <div>
-                <span class="featured-label">✨ New · Complete Course</span>
-                <h3>System Design: The Complete Course</h3>
-                <p>28 chapters from TinyURL to the Uber backend — plus deep dives into load balancing,
-                    caching, sharding, and everything in between. Available in English and 中文.</p>
-            </div>
-            <div class="featured-actions">
-                <a href="system_design_tutorial_en.html" class="btn-featured">📖 Read in English</a>
-                <a href="system_design_tutorial_zh.html" class="btn-featured btn-outline">📖 中文版</a>
-            </div>
+        <div class="social-links">
+          <a href="mailto:haopeilin.seu@gmail.com">Email <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/peilinhao/">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/haopeilin">GitHub <span aria-hidden="true">↗</span></a>
         </div>
+      </div>
+      <aside class="profile-card" aria-label="Professional overview">
+        <p class="eyebrow">AT A GLANCE</p>
+        <h2>10+ years of experience.</h2>
+        <ol class="career-path">
+          <li>
+            <div class="career-row"><strong>Microsoft</strong> <span class="career-date">2019 – Present</span></div>
+            <p>Senior Software Engineer</p>
+          </li>
+          <li>
+            <div class="career-row"><strong>Amazon</strong> <span class="career-date">2016 – 2019</span></div>
+            <p>Software Development Engineer</p>
+          </li>
+          <li>
+            <div class="career-row"><strong>Dartmouth</strong> <span class="career-date">2015</span></div>
+            <p>M.S., Computer Science</p>
+          </li>
+        </ol>
+      </aside>
+    </section>
 
-        <!-- About Me -->
-        <section class="section">
-            <h2 class="section-title"><i class="fas fa-user"></i> About Me</h2>
-            <div class="card">
-                <div class="info-item">
-                    <div class="info-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <div class="info-content">
-                        <h3>Education</h3>
-                        <p>M.S. Computer Science — Dartmouth College</p>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <div class="info-icon"><i class="fab fa-microsoft"></i></div>
-                    <div class="info-content">
-                        <h3>Current Role</h3>
-                        <p>Senior Software Engineer — Microsoft</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <section class="impact" aria-label="Selected engineering outcomes">
+      <div><strong>5%</strong><p>Lower end-to-end SharePoint<br>P95 request latency</p></div>
+      <div><strong>100 MB+</strong><p>Less memory overhead<br>per instance</p></div>
+      <div><strong>150+</strong><p>Engineers supported through shared<br>data pipeline standards and reviews</p></div>
+    </section>
 
-        <!-- Study Progress Dashboard -->
-        <section class="section progress-section" id="progress">
-            <h2 class="section-title"><i class="fas fa-chart-bar"></i> Study Progress</h2>
-            <p class="section-desc progress-summary" id="progressSummary">Loading progress...</p>
-            <div class="progress-grid" id="progressGrid"></div>
-        </section>
+    <section id="experience" class="section">
+      <div class="section-heading"><div><p class="eyebrow">EXPERIENCE &amp; IMPACT</p><h2>Selected engineering work.</h2></div><p>Capacity engineering, production AI tooling,<br>and cloud migration.</p></div>
+      <article class="role">
+        <div class="role-heading"><div><h3>Microsoft</h3><p>Senior Software Engineer · SharePoint Compute</p></div><p class="role-date">Jun 2019 – Present<br>Redmond, WA</p></div>
+        <div class="work-grid featured-work">
+          <div class="work-item"><span class="item-number">01 / CAPACITY</span><h4>Capacity engineering at scale</h4><p>Designed a VM capacity-management system that adjusts capacity using CPU, latency, and requests-per-second signals. Adopted across SharePoint to validate the performance of infrastructure changes.</p></div>
+          <div class="work-item"><span class="item-number">02 / AI TOOLING</span><h4>AI review with evaluation built in</h4><p>Deployed a GitOps-managed, repository-owned AI review skill with PR triggers and path-scoped activation. Built evaluation cases using an Azure DevOps/Docker benchmark pipeline and LLM-as-judge scoring to assess quality and false positives.</p></div>
+          <div class="work-item"><span class="item-number">03 / CLOUD</span><h4>SharePoint’s move to Azure VMs</h4><p>Led a compute migration to Azure and built an automated performance-evaluation framework. Partnered with Azure engineering teams to identify bottlenecks and improve infrastructure.</p></div>
+        </div>
+        <div class="supporting-work">
+          <h4>Additional contributions</h4>
+          <ul>
+            <li><strong>Engineering standards &amp; governance.</strong> Established shared data pipeline standards followed by 150+ engineers; helped manage pipeline setup, reviewed code changes, and approved access requests.</li>
+            <li><strong>Automated maintenance.</strong> Built a scheduled CLI coding-agent workflow that finds expired throttling configurations, kill switches, and flighting code, then opens cleanup pull requests for human review.</li>
+            <li><strong>Performance &amp; reliability.</strong> Reduced SharePoint P95 request latency by 5% with an automated cooldown for CPU-outlier VMs and saved over 100 MB per instance through configuration-loading improvements. Built monitoring for abusive third-party traffic, including AI agent-driven spikes.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="role amazon">
+        <div class="role-heading"><div><h3>Amazon</h3><p>Software Development Engineer</p></div><p class="role-date">Mar 2016 – Jun 2019<br>Seattle, WA</p></div>
+        <div class="work-grid">
+          <div class="work-item"><h4>Demand forecasting</h4><p>Built and operated services that used sales data to forecast customer demand across the Amazon device portfolio.</p></div>
+          <div class="work-item"><h4>Petabyte-scale data pipelines</h4><p>Designed Hadoop pipelines and automated workflows for advertising delivery and performance analytics.</p></div>
+        </div>
+      </article>
+    </section>
 
-        <!-- Coding Interview -->
-        <section class="section" id="coding">
-            <h2 class="section-title"><i class="fas fa-laptop-code"></i> Coding Interview</h2>
-            <p class="section-desc">Algorithm drills, OOD patterns, and company-specific prep — one problem at a time. 💪</p>
-            <div class="grid">
-                <a href="leetcode.html" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-terminal"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">LeetCode Roadmap</div>
-                        <div class="resource-desc">Structured study path covering arrays, trees, DP, graphs, and more.</div>
-                        <span class="tag tag-blue">Algorithms</span>
-                    </div>
-                </a>
+    <section class="section background" aria-labelledby="skills-title">
+      <div><p class="eyebrow">TECHNICAL EXPERTISE</p><h2 id="skills-title">Technical skills.</h2></div>
+      <div class="skills">
+        <div><h3>Systems &amp; data</h3><p>Distributed systems, performance optimization, capacity engineering, ETL, Hadoop, Kusto, observability</p></div>
+        <div><h3>Languages &amp; cloud</h3><p>C#, Java, Python, C/C++, SQL, KQL, Azure, AWS, GCP, Terraform</p></div>
+        <div><h3>AI developer tools</h3><p>LLM agents, agent evaluation, prompt and context engineering, human-in-the-loop workflows</p></div>
+      </div>
+    </section>
 
-                <a href="meta_coding_interview_preparation.html" class="resource-card">
-                    <div class="resource-icon"><i class="fab fa-meta"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">Meta Coding Prep</div>
-                        <div class="resource-desc">Top coding problems asked at Meta with solutions and patterns.</div>
-                        <span class="tag tag-blue">Meta</span>
-                    </div>
-                </a>
+    <section class="section background education-section" aria-labelledby="education-title">
+      <h2 id="education-title">Education.</h2>
+      <div class="education">
+        <div><h3>Dartmouth College</h3><p>M.S., Computer Science · 2015</p></div>
+        <div><h3>Southeast University</h3><p>B.E., Software Engineering · 2013</p></div>
+      </div>
+    </section>
 
-                <a href="OODDesign.html" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-cubes"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">Object-Oriented Design</div>
-                        <div class="resource-desc">OOD interview Q&amp;A: Singleton, Factory, Observer, and more.</div>
-                        <span class="tag tag-purple">OOD</span>
-                    </div>
-                </a>
+    <section id="resume" class="section resume-section">
+      <div class="section-heading"><div><p class="eyebrow">THE FULL PICTURE</p><h2>My resume.</h2></div><div class="actions"><a class="button" href="peilin-hao-resume.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a><a class="button primary" href="peilin-hao-resume.pdf" download="Peilin_Hao_Resume.pdf">Download PDF <span aria-hidden="true">↓</span></a></div></div>
+      <details class="resume-preview"><summary>Preview resume on this page <span aria-hidden="true">+</span></summary><object data="peilin-hao-resume.pdf" type="application/pdf" aria-label="Peilin Hao resume PDF"><p>Your browser cannot display this PDF inline. <a href="peilin-hao-resume.pdf">Open the resume</a> to read it.</p></object></details>
+    </section>
 
-                <a href="designpatterns.html" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-puzzle-piece"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">Design Patterns</div>
-                        <div class="resource-desc">Comprehensive reference for creational, structural, and behavioral patterns.</div>
-                        <span class="tag tag-purple">Patterns</span>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <!-- System Design -->
-        <section class="section" id="sysdesign">
-            <h2 class="section-title"><i class="fas fa-sitemap"></i> System Design</h2>
-            <p class="section-desc">How to build things that don't fall over — distributed systems, architecture, and interview classics. 🏗️</p>
-            <div class="grid">
-                <a href="system_design_tutorial_en.html" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">System Design: The Complete Course</div>
-                        <div class="resource-desc">28-chapter course: TinyURL, Instagram, Uber, Ticketmaster, plus core building blocks.</div>
-                        <span class="tag tag-new">✨ New</span>
-                    </div>
-                </a>
-
-                <a href="system_design_tutorial_zh.html" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">系统设计完全教程</div>
-                        <div class="resource-desc">The complete system design course in Chinese — 28 章节，从 TinyURL 到 Uber 后端 (中文).</div>
-                        <span class="tag tag-new">✨ New</span>
-                    </div>
-                </a>
-
-                <a href="systemdesign.html" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-layer-group"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">System Design Fundamentals</div>
-                        <div class="resource-desc">Core concepts: CAP theorem, load balancing, caching, and consistency.</div>
-                        <span class="tag tag-green">Fundamentals</span>
-                    </div>
-                </a>
-
-                <a href="metaTop5SystemDesign.html" class="resource-card">
-                    <div class="resource-icon"><i class="fab fa-meta"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">Meta System Design</div>
-                        <div class="resource-desc">Top 5 Meta SD questions: Instagram, News Feed, Messenger, and more.</div>
-                        <span class="tag tag-green">Meta</span>
-                    </div>
-                </a>
-
-                <a href="sdq.html" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-question-circle"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">System Design Q&amp;A</div>
-                        <div class="resource-desc">URL shortener, chat system, news feed — with detailed walkthroughs.</div>
-                        <span class="tag tag-green">Practice</span>
-                    </div>
-                </a>
-
-                <a href="ddia.html" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-database"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">DDIA Notes</div>
-                        <div class="resource-desc">Key takeaways from <em>Designing Data-Intensive Applications</em> by Kleppmann.</div>
-                        <span class="tag tag-green">Book Notes</span>
-                    </div>
-                </a>
-
-                <a href="scalability.html" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-chart-line"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">Scalability</div>
-                        <div class="resource-desc">CS75 lecture notes on vertical/horizontal scaling, CDNs, and databases.</div>
-                        <span class="tag tag-green">Concepts</span>
-                    </div>
-                </a>
-
-                <a href="NewsFeed.html" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-stream"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">News Feed System Design</div>
-                        <div class="resource-desc">System design deep-dive for Facebook News Feed: feed generation, ranking, and delivery.</div>
-                        <span class="tag tag-green">Case Study</span>
-                    </div>
-                </a>
-
-                <a href="system_design_学习指南.html" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-book-open"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">System Design 学习指南</div>
-                        <div class="resource-desc">Comprehensive system design study guide with structured learning path (中文).</div>
-                        <span class="tag tag-red">学习指南</span>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <!-- Technical Writing -->
-        <section class="section" id="writing">
-            <h2 class="section-title"><i class="fas fa-pen-nib"></i> Technical Writing</h2>
-            <p class="section-desc">Long-form deep dives on AI agents, deep learning, and software architecture. ✍️</p>
-            <div class="grid">
-                <a href="openclaw-tutorial.html" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-robot"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">OpenClaw Tutorial</div>
-                        <div class="resource-desc">Complete guide to building AI agents with the OpenClaw framework.</div>
-                        <span class="tag tag-orange">AI Agents</span>
-                    </div>
-                </a>
-
-                <a href="PI_MONO_EXPLAINED.html" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-microchip"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">PI_MONO Explained</div>
-                        <div class="resource-desc">Deep dive into the PI_MONO architecture — design decisions and internals.</div>
-                        <span class="tag tag-orange">Architecture</span>
-                    </div>
-                </a>
-
-                <a href="https://zh.d2l.ai/index.html" target="_blank" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-brain"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">动手学深度学习 (D2L 中文)</div>
-                        <div class="resource-desc">Interactive deep learning textbook with code, math, and discussions (中文).</div>
-                        <span class="tag tag-orange">Deep Learning</span>
-                    </div>
-                </a>
-
-                <a href="https://d2l.ai/" target="_blank" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-brain"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">Dive into Deep Learning (D2L)</div>
-                        <div class="resource-desc">Interactive deep learning textbook with code, math, and discussions — used at Stanford, MIT, and CMU.</div>
-                        <span class="tag tag-orange">Deep Learning</span>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <!-- Documents -->
-        <section class="section" id="docs">
-            <h2 class="section-title"><i class="fas fa-book"></i> Documents</h2>
-            <p class="section-desc">Reference PDFs and long-form documentation — great for offline reading. 📚</p>
-            <div class="grid">
-                <a href="grok_system_design_interview.pdf" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-file-pdf"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">Grok System Design Interview (PDF)</div>
-                        <div class="resource-desc">Full reference PDF for system design interview preparation.</div>
-                        <span class="tag tag-green">PDF</span>
-                    </div>
-                </a>
-
-                <a href="grok_system_design_interview_basic.pdf" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-file-pdf"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">Grok System Design Interview — Basic (PDF)</div>
-                        <div class="resource-desc">Introductory system design concepts and foundational interview topics.</div>
-                        <span class="tag tag-green">PDF</span>
-                    </div>
-                </a>
-
-                <a href="https://d2l.ai/d2l-en.pdf" target="_blank" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-file-pdf"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">Dive into Deep Learning (PDF)</div>
-                        <div class="resource-desc">Full PDF of the D2L textbook — deep learning with PyTorch, NumPy, and JAX.</div>
-                        <span class="tag tag-green">PDF</span>
-                    </div>
-                </a>
-
-                <a href="md-viewer.html?file=NANOCHAT_DOCUMENTATION.md" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-file-alt"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">NanoChat Documentation</div>
-                        <div class="resource-desc">Documentation for the NanoChat project.</div>
-                        <span class="tag tag-blue">Docs</span>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <!-- News & Feeds -->
-        <section class="section" id="news">
-            <h2 class="section-title"><i class="fas fa-newspaper"></i> News &amp; Feeds</h2>
-            <p class="section-desc">Live news aggregators and market feeds — take a break from the grind. ☕</p>
-            <div class="grid">
-                <a href="news-aggregator.html" class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-rss"></i></div>
-                    <div class="resource-content">
-                        <div class="resource-title">News Aggregator</div>
-                        <div class="resource-desc">Multi-source feed with filtering by outlet — Reuters, Bloomberg, NBC, and more.</div>
-                    </div>
-                </a>
-
-            </div>
-        </section>
-
-    </main>
-
-    <button class="back-to-top" id="backToTop" title="Back to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <footer class="footer">
-        <p>&copy; <span id="year"></span> Peilin Hao. All Rights Reserved.</p>
-        <p style="margin-top: 0.4rem;">Built with ☕ and an unreasonable number of system design diagrams.</p>
-    </footer>
-
-<script>
-// Auto-update footer year
-document.addEventListener("DOMContentLoaded", function () {
-    const y = document.getElementById("year");
-    if (y) y.textContent = new Date().getFullYear();
-});
-
-// ── SEARCH ──────────────────────────────────────────────────────────────────
-const SEARCH_INDEX = [
-    { title: 'LeetCode Roadmap',           url: 'leetcode.html',                         desc: 'Arrays, trees, DP, graphs study path',                  tag: 'Coding' },
-    { title: 'Meta Coding Prep',           url: 'meta_coding_interview_preparation.html', desc: 'Two Sum, Merge Intervals, Binary Search',               tag: 'Coding' },
-    { title: 'Object-Oriented Design',     url: 'OODDesign.html',                        desc: 'Singleton, Factory, Observer, SOLID principles',        tag: 'Coding' },
-    { title: 'Design Patterns',            url: 'designpatterns.html',                   desc: 'Creational, Structural, Behavioral patterns (GoF)',      tag: 'Coding' },
-    { title: 'System Design: The Complete Course', url: 'system_design_tutorial_en.html', desc: '28-chapter course: TinyURL, Instagram, Uber, load balancing, sharding', tag: 'System Design' },
-    { title: '系统设计完全教程 (中文)',       url: 'system_design_tutorial_zh.html',           desc: 'Complete system design course in Chinese, 28 chapters',  tag: 'System Design' },
-    { title: 'System Design Fundamentals', url: 'systemdesign.html',                     desc: 'CAP theorem, load balancing, caching, databases',       tag: 'System Design' },
-    { title: 'Meta System Design',         url: 'metaTop5SystemDesign.html',             desc: 'Instagram, News Feed, Messenger, URL Shortener, Uber',  tag: 'System Design' },
-    { title: 'System Design Q&A',          url: 'sdq.html',                              desc: 'URL shortener, chat system, news feed walkthroughs',    tag: 'System Design' },
-    { title: 'DDIA Notes',                 url: 'ddia.html',                             desc: 'Replication, partitioning, transactions, CAP, ACID',    tag: 'System Design' },
-    { title: 'Scalability',                url: 'scalability.html',                      desc: 'Vertical/horizontal scaling, CDN, load balancers',      tag: 'System Design' },
-    { title: 'News Feed System Design',    url: 'NewsFeed.html',                         desc: 'Facebook News Feed architecture, fan-out, ranking',     tag: 'System Design' },
-    { title: 'OpenClaw Tutorial',          url: 'openclaw-tutorial.html',                desc: 'AI agent framework, autonomous agents, MCP',            tag: 'Writing' },
-    { title: 'PI_MONO Explained',          url: 'PI_MONO_EXPLAINED.html',                desc: 'Monorepo architecture for agentic AI systems',          tag: 'Writing' },
-    { title: 'News Aggregator',            url: 'news-aggregator.html',                  desc: 'RSS feeds from Reuters, BBC, NBC, WSJ, Forbes',         tag: 'News' },
-    { title: 'Grok SD Interview Basic',   url: 'grok_system_design_interview_basic.pdf', desc: 'Introductory system design concepts and foundations',    tag: 'Documents' },
-    { title: 'System Design 学习指南',      url: 'system_design_学习指南.html',              desc: 'Comprehensive system design study guide (中文)',          tag: 'System Design' },
-    { title: '动手学深度学习 (D2L 中文)',     url: 'https://zh.d2l.ai/index.html',              desc: 'Interactive deep learning textbook with code and math (中文)', tag: 'Writing' },
-    { title: 'Dive into Deep Learning',   url: 'https://d2l.ai/',                           desc: 'Interactive deep learning textbook — Stanford, MIT, CMU',     tag: 'Writing' },
-    { title: 'Dive into Deep Learning PDF',url: 'https://d2l.ai/d2l-en.pdf',                desc: 'Full PDF of D2L textbook, PyTorch, NumPy, JAX',              tag: 'Documents' },
-    { title: 'NanoChat Documentation',    url: 'md-viewer.html?file=NANOCHAT_DOCUMENTATION.md', desc: 'Documentation for the NanoChat project',          tag: 'Documents' },
-];
-
-function onSearch(q) {
-    const box = document.getElementById('searchResults');
-    q = q.trim().toLowerCase();
-    if (!q) { box.classList.remove('open'); box.innerHTML = ''; return; }
-    const hits = SEARCH_INDEX.filter(item =>
-        item.title.toLowerCase().includes(q) ||
-        item.desc.toLowerCase().includes(q) ||
-        item.tag.toLowerCase().includes(q)
-    );
-    if (hits.length === 0) {
-        box.innerHTML = '<div class="no-results">No results found</div>';
-    } else {
-        box.innerHTML = hits.map(h => `
-            <a class="search-result-item" href="${h.url}">
-                <div class="sr-title">${h.title}<span class="sr-tag">${h.tag}</span></div>
-                <div class="sr-desc">${h.desc}</div>
-            </a>`).join('');
+    <section class="library-callout" aria-labelledby="library-title"><div><p class="eyebrow">ALWAYS LEARNING</p><h2 id="library-title">A home for technical curiosity.</h2><p>Explore my coding notes, system design resources, technical writing, and documentation in the Learning Library.</p></div><a class="button" href="learning.html">Explore the library <span aria-hidden="true">↗</span></a></section>
+    <section id="contact" class="contact section"><p class="eyebrow">LET’S CONNECT</p><h2>Building something interesting?</h2><p>For engineering opportunities or a conversation about distributed systems and AI developer tools, get in touch.</p><a class="email" href="mailto:haopeilin.seu@gmail.com">haopeilin.seu@gmail.com <span aria-hidden="true">↗</span></a><div class="social-links"><a href="https://www.linkedin.com/in/peilinhao/">LinkedIn ↗</a><a href="https://github.com/haopeilin">GitHub ↗</a></div></section>
+  </main>
+  <footer><span>© Peilin Hao · Seattle, WA</span><a href="profile.md">Plain-text profile</a><a href="#main">Back to top ↑</a></footer>
+  <script>
+    const librarySections = new Set(['coding', 'sysdesign', 'writing', 'docs', 'news', 'progress']);
+    function routeLibraryBookmark() {
+      const section = window.location.hash.slice(1);
+      if (librarySections.has(section)) {
+        window.location.replace('learning.html#' + section);
+      }
     }
-    box.classList.add('open');
-}
-
-function closeSearch() {
-    document.getElementById('searchResults').classList.remove('open');
-}
-
-// ── PROGRESS DASHBOARD ───────────────────────────────────────────────────────
-const TRACKED_PAGES = [
-    { id: 'sd_course_en', title: 'SD Complete Course',          url: 'system_design_tutorial_en.html' },
-    { id: 'sd_course_zh', title: '系统设计完全教程',              url: 'system_design_tutorial_zh.html' },
-    { id: 'systemdesign', title: 'System Design Fundamentals', url: 'systemdesign.html' },
-    { id: 'meta_sd',      title: 'Meta System Design',         url: 'metaTop5SystemDesign.html' },
-    { id: 'sdq',          title: 'System Design Q&A',          url: 'sdq.html' },
-    { id: 'ddia',         title: 'DDIA Notes',                 url: 'ddia.html' },
-    { id: 'scalability',  title: 'Scalability',                url: 'scalability.html' },
-    { id: 'newsfeed',     title: 'News Feed SD',               url: 'NewsFeed.html' },
-    { id: 'metacoding',   title: 'Meta Coding Prep',           url: 'meta_coding_interview_preparation.html' },
-    { id: 'ood',          title: 'OOD Interview',              url: 'OODDesign.html' },
-    { id: 'patterns',     title: 'Design Patterns',            url: 'designpatterns.html' },
-    { id: 'openclaw',     title: 'OpenClaw Tutorial',          url: 'openclaw-tutorial.html' },
-    { id: 'pimono',       title: 'PI_MONO Explained',          url: 'PI_MONO_EXPLAINED.html' },
-    { id: 'sd_guide_zh', title: 'SD 学习指南',                  url: 'system_design_学习指南.html' },
-];
-
-function renderProgress() {
-    const grid = document.getElementById('progressGrid');
-    const summary = document.getElementById('progressSummary');
-    let reviewed = 0;
-    grid.innerHTML = TRACKED_PAGES.map(p => {
-        const ts = localStorage.getItem('reviewed_' + p.id);
-        const done = !!ts;
-        if (done) reviewed++;
-        const dateStr = done ? new Date(parseInt(ts)).toLocaleDateString() : 'Not reviewed yet';
-        return `<a class="progress-card" href="${p.url}">
-            <div class="progress-card-title">
-                <span>${p.title}</span>
-                ${done ? '<span class="progress-check">✓</span>' : ''}
-            </div>
-            <div class="progress-date">${dateStr}</div>
-        </a>`;
-    }).join('');
-    const pct = Math.round(reviewed / TRACKED_PAGES.length * 100);
-    summary.innerHTML = `${reviewed} of ${TRACKED_PAGES.length} topics reviewed &nbsp;
-        <span style="font-weight:600;color:var(--accent-color)">${pct}%</span>
-        <div class="progress-bar-wrap" style="max-width:300px;margin-top:6px;">
-            <div class="progress-bar-fill" style="width:${pct}%"></div>
-        </div>`;
-}
-
-renderProgress();
-// Re-render if user navigates back after reviewing a page
-window.addEventListener('focus', renderProgress);
-
-// ── DARK MODE ───────────────────────────────────────────────────────────────
-(function() {
-    const toggle = document.getElementById('themeToggle');
-    const icon = toggle.querySelector('i');
-    const saved = localStorage.getItem('theme');
-    if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        icon.className = 'fas fa-sun';
-    }
-    toggle.addEventListener('click', () => {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-        icon.className = isDark ? 'fas fa-moon' : 'fas fa-sun';
-        localStorage.setItem('theme', isDark ? 'light' : 'dark');
-    });
-})();
-
-// ── BACK TO TOP ─────────────────────────────────────────────────────────────
-(function() {
-    const btn = document.getElementById('backToTop');
-    window.addEventListener('scroll', () => {
-        btn.classList.toggle('visible', window.scrollY > 400);
-    });
-    btn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-})();
-
-// ── SECTION COUNT PILLS ─────────────────────────────────────────────────────
-document.querySelectorAll('.section').forEach(section => {
-    const count = section.querySelectorAll('.grid .resource-card').length;
-    const title = section.querySelector('.section-title');
-    if (count > 0 && title) {
-        const pill = document.createElement('span');
-        pill.className = 'count-pill';
-        pill.textContent = count + (count === 1 ? ' item' : ' items');
-        title.appendChild(pill);
-    }
-});
-
-// ── SCROLL REVEAL ───────────────────────────────────────────────────────────
-(function() {
-    const targets = document.querySelectorAll('.section, .featured-banner');
-    const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('in');
-                obs.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.08 });
-    targets.forEach(t => {
-        t.classList.add('reveal');
-        observer.observe(t);
-    });
-})();
-
-// ── ACTIVE NAV HIGHLIGHT ────────────────────────────────────────────────────
-(function() {
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                navLinks.forEach(link => link.classList.remove('active'));
-                const active = document.querySelector('.nav-links a[href="#' + entry.target.id + '"]');
-                if (active) active.classList.add('active');
-            }
-        });
-    }, { rootMargin: '-20% 0px -60% 0px' });
-    sections.forEach(s => observer.observe(s));
-})();
-</script>
+    routeLibraryBookmark();
+    window.addEventListener('hashchange', routeLibraryBookmark);
+  </script>
 </body>
-
 </html>

@@ -1,0 +1,19 @@
+# Peilin Hao
+
+> Personal website of Peilin Hao, a Seattle-based Senior Software Engineer at Microsoft, previously Amazon, focused on distributed systems, cloud infrastructure, and production AI developer tools.
+
+## Professional profile
+
+- [Homepage](https://haopeilin.github.io/): Experience, selected achievements, education, skills, and contact information.
+- [Markdown profile](https://haopeilin.github.io/profile.md): Concise professional background, including data pipeline standards, code review, and access approval responsibilities supporting 150+ engineers.
+- [Resume PDF](https://haopeilin.github.io/peilin-hao-resume.pdf): Downloadable resume supplied by Peilin Hao.
+
+## Learning
+
+- [Learning Library](https://haopeilin.github.io/learning.html): Coding, system design, technical writing, documentation, and external references. Learning materials are distinct from employment experience.
+
+## Contact and identity
+
+- [LinkedIn](https://www.linkedin.com/in/peilinhao/)
+- [GitHub](https://github.com/haopeilin)
+- [Email](mailto:haopeilin.seu@gmail.com)

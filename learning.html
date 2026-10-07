@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Library | Peilin Hao</title>
+    <meta name="description" content="Peilin Hao’s learning library: coding, system design, technical writing, documentation, and news.">
+    <link rel="canonical" href="https://haopeilin.github.io/learning.html">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="learning.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:title" content="Learning Library | Peilin Hao">
+    <meta property="og:description" content="Technical notes, coding practice, system design, documentation, and external references.">
+    <meta property="og:url" content="https://haopeilin.github.io/learning.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://haopeilin.github.io/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="library-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="monogram">PH</span> Peilin Hao</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#experience">Experience</a>
+      <a href="learning.html" aria-current="page">Learning Library</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="nav-resume" href="peilin-hao-resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+    </nav>
+  </header>
+    <main class="container" id="main">
+
+        <section class="library-hero" id="about">
+            <p class="eyebrow">Notes, references &amp; explorations</p>
+            <h1>Learning Library</h1>
+            <p class="subtitle">Coding, system design, technical writing, and documentation — together in one place.</p>
+            <p>My technical notes and study materials, alongside clearly labeled external references.</p>
+            <p><a href="index.html">← Back to Peilin’s profile</a></p>
+        </section>
+
+  <div class="library-toolbar">
+    <nav class="nav-links" aria-label="Library topics">
+      <a href="#coding">Coding</a>
+      <a href="#sysdesign">System Design</a>
+      <a href="#writing">Writing</a>
+      <a href="#docs">Docs</a>
+      <a href="#news">News</a>
+    </nav>
+    <div class="search-wrap">
+      <input class="search-input" type="search" id="siteSearch" aria-label="Search the learning library" placeholder="Search the library…" autocomplete="off" aria-controls="searchResults" oninput="onSearch(this.value)" onkeydown="if (event.key === 'Escape') closeSearch()">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
+  </div>
+
+        <!-- Featured: newest addition -->
+        <div class="featured-banner">
+            <div>
+                <span class="featured-label">FEATURED STUDY RESOURCE</span>
+                <h3>System Design: The Complete Course</h3>
+                <p>28 chapters from TinyURL to the Uber backend — plus deep dives into load balancing,
+                    caching, sharding, and everything in between. Available in English and 中文.</p>
+            </div>
+            <div class="featured-actions">
+                <a href="system_design_tutorial_en.html" class="btn-featured">📖 Read in English</a>
+                <a href="system_design_tutorial_zh.html" class="btn-featured btn-outline">📖 中文版</a>
+            </div>
+        </div>
+
+        <!-- Study Progress Dashboard -->
+        <section class="section progress-section" id="progress">
+            <h2 class="section-title"><i class="fas fa-chart-bar"></i> Study Progress</h2>
+            <p class="section-desc progress-summary" id="progressSummary">Study progress is saved in this browser. Enable JavaScript to view it.</p>
+            <div class="progress-grid" id="progressGrid"></div>
+        </section>
+
+        <!-- Coding Interview -->
+        <section class="section" id="coding">
+            <h2 class="section-title"><i class="fas fa-laptop-code"></i> Coding Interview</h2>
+            <p class="section-desc">Algorithm drills, OOD patterns, and company-specific prep — one problem at a time. 💪</p>
+            <div class="grid">
+                <a href="OODDesign.html" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-cubes"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">Object-Oriented Design</div>
+                        <div class="resource-desc">OOD interview Q&amp;A: Singleton, Factory, Observer, and more.</div>
+                        <span class="tag tag-purple">OOD</span>
+                    </div>
+                </a>
+
+                <a href="designpatterns.html" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-puzzle-piece"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">Design Patterns</div>
+                        <div class="resource-desc">Comprehensive reference for creational, structural, and behavioral patterns.</div>
+                        <span class="tag tag-purple">Patterns</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- System Design -->
+        <section class="section" id="sysdesign">
+            <h2 class="section-title"><i class="fas fa-sitemap"></i> System Design</h2>
+            <p class="section-desc">How to build things that don't fall over — distributed systems, architecture, and interview classics. 🏗️</p>
+            <div class="grid">
+                <a href="system_design_tutorial_en.html" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">System Design: The Complete Course</div>
+                        <div class="resource-desc">28-chapter course: TinyURL, Instagram, Uber, Ticketmaster, plus core building blocks.</div>
+                        <span class="tag tag-new">✨ New</span>
+                    </div>
+                </a>
+
+                <a href="system_design_tutorial_zh.html" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">系统设计完全教程</div>
+                        <div class="resource-desc">The complete system design course in Chinese — 28 章节，从 TinyURL 到 Uber 后端 (中文).</div>
+                        <span class="tag tag-new">✨ New</span>
+                    </div>
+                </a>
+
+                <a href="systemdesign.html" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-layer-group"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">System Design Fundamentals</div>
+                        <div class="resource-desc">Core concepts: CAP theorem, load balancing, caching, and consistency.</div>
+                        <span class="tag tag-green">Fundamentals</span>
+                    </div>
+                </a>
+
+                <a href="sdq.html" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-question-circle"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">System Design Q&amp;A</div>
+                        <div class="resource-desc">URL shortener, chat system, news feed — with detailed walkthroughs.</div>
+                        <span class="tag tag-green">Practice</span>
+                    </div>
+                </a>
+
+                <a href="ddia.html" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-database"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">DDIA Notes</div>
+                        <div class="resource-desc">Key takeaways from <em>Designing Data-Intensive Applications</em> by Kleppmann.</div>
+                        <span class="tag tag-green">Book Notes</span>
+                    </div>
+                </a>
+
+                <a href="scalability.html" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">Scalability</div>
+                        <div class="resource-desc">CS75 lecture notes on vertical/horizontal scaling, CDNs, and databases.</div>
+                        <span class="tag tag-green">Concepts</span>
+                    </div>
+                </a>
+
+                <a href="NewsFeed.html" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-stream"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">News Feed System Design</div>
+                        <div class="resource-desc">System design deep-dive for Facebook News Feed: feed generation, ranking, and delivery.</div>
+                        <span class="tag tag-green">Case Study</span>
+                    </div>
+                </a>
+
+                <a href="system_design_学习指南.html" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-book-open"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">System Design 学习指南</div>
+                        <div class="resource-desc">Comprehensive system design study guide with structured learning path (中文).</div>
+                        <span class="tag tag-red">学习指南</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Technical Writing -->
+        <section class="section" id="writing">
+            <h2 class="section-title"><i class="fas fa-pen-nib"></i> Technical Writing</h2>
+            <p class="section-desc">My technical writing on AI agents and software architecture, plus external reading recommendations.</p>
+            <div class="grid">
+                <a href="openclaw-tutorial.html" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-robot"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">OpenClaw Tutorial</div>
+                        <div class="resource-desc">Complete guide to building AI agents with the OpenClaw framework.</div>
+                        <span class="tag">My writing · AI agents</span>
+                    </div>
+                </a>
+
+                <a href="PI_MONO_EXPLAINED.html" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-microchip"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">PI_MONO Explained</div>
+                        <div class="resource-desc">Deep dive into the PI_MONO architecture — design decisions and internals.</div>
+                        <span class="tag">My writing · Architecture</span>
+                    </div>
+                </a>
+
+                <a href="https://zh.d2l.ai/index.html" target="_blank" rel="noopener" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-brain"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">动手学深度学习 (D2L 中文)</div>
+                        <div class="resource-desc">Interactive deep learning textbook with code, math, and discussions (中文).</div>
+                        <span class="tag">External reference · D2L</span>
+                    </div>
+                </a>
+
+                <a href="https://d2l.ai/" target="_blank" rel="noopener" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-brain"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">Dive into Deep Learning (D2L)</div>
+                        <div class="resource-desc">Interactive deep learning textbook with code, math, and discussions — used at Stanford, MIT, and CMU.</div>
+                        <span class="tag">External reference · D2L</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Documents -->
+        <section class="section" id="docs">
+            <h2 class="section-title"><i class="fas fa-book"></i> Documents</h2>
+            <p class="section-desc">Reference PDFs and long-form documentation — great for offline reading. 📚</p>
+            <div class="grid">
+                <a href="grok_system_design_interview.pdf" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-file-pdf"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">Grok System Design Interview (PDF)</div>
+                        <div class="resource-desc">Full reference PDF for system design interview preparation.</div>
+                        <span class="tag tag-green">PDF</span>
+                    </div>
+                </a>
+
+                <a href="grok_system_design_interview_basic.pdf" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-file-pdf"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">Grok System Design Interview — Basic (PDF)</div>
+                        <div class="resource-desc">Introductory system design concepts and foundational interview topics.</div>
+                        <span class="tag tag-green">PDF</span>
+                    </div>
+                </a>
+
+                <a href="https://d2l.ai/d2l-en.pdf" target="_blank" rel="noopener" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-file-pdf"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">Dive into Deep Learning (PDF)</div>
+                        <div class="resource-desc">External reference: the full D2L textbook, with PyTorch, NumPy, and JAX.</div>
+                        <span class="tag tag-green">PDF</span>
+                    </div>
+                </a>
+
+                <a href="md-viewer.html?file=NANOCHAT_DOCUMENTATION.md" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-file-alt"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">NanoChat Documentation</div>
+                        <div class="resource-desc">Documentation for the NanoChat project.</div>
+                        <span class="tag tag-blue">Docs</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- News & Feeds -->
+        <section class="section" id="news">
+            <h2 class="section-title"><i class="fas fa-newspaper"></i> News &amp; Feeds</h2>
+            <p class="section-desc">Live news aggregators and market feeds — take a break from the grind. ☕</p>
+            <div class="grid">
+                <a href="news-aggregator.html" class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-rss"></i></div>
+                    <div class="resource-content">
+                        <div class="resource-title">News Aggregator</div>
+                        <div class="resource-desc">Multi-source feed with filtering by outlet — Reuters, Bloomberg, NBC, and more.</div>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <button class="back-to-top" id="backToTop" title="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+  <footer><span>© <span id="year"></span> Peilin Hao</span><a href="index.html">Back to profile</a><a href="#main">Back to top ↑</a></footer>
+
+<script>
+// Auto-update footer year
+document.addEventListener("DOMContentLoaded", function () {
+    const y = document.getElementById("year");
+    if (y) y.textContent = new Date().getFullYear();
+});
+
+// ── SEARCH ──────────────────────────────────────────────────────────────────
+const SEARCH_INDEX = [
+    { title: 'Grok System Design Interview', url: 'grok_system_design_interview.pdf', desc: 'Full system design interview reference PDF', tag: 'Documents' },
+    { title: 'Object-Oriented Design',     url: 'OODDesign.html',                        desc: 'Singleton, Factory, Observer, SOLID principles',        tag: 'Coding' },
+    { title: 'Design Patterns',            url: 'designpatterns.html',                   desc: 'Creational, Structural, Behavioral patterns (GoF)',      tag: 'Coding' },
+    { title: 'System Design: The Complete Course', url: 'system_design_tutorial_en.html', desc: '28-chapter course: TinyURL, Instagram, Uber, load balancing, sharding', tag: 'System Design' },
+    { title: '系统设计完全教程 (中文)',       url: 'system_design_tutorial_zh.html',           desc: 'Complete system design course in Chinese, 28 chapters',  tag: 'System Design' },
+    { title: 'System Design Fundamentals', url: 'systemdesign.html',                     desc: 'CAP theorem, load balancing, caching, databases',       tag: 'System Design' },
+    { title: 'System Design Q&A',          url: 'sdq.html',                              desc: 'URL shortener, chat system, news feed walkthroughs',    tag: 'System Design' },
+    { title: 'DDIA Notes',                 url: 'ddia.html',                             desc: 'Replication, partitioning, transactions, CAP, ACID',    tag: 'System Design' },
+    { title: 'Scalability',                url: 'scalability.html',                      desc: 'Vertical/horizontal scaling, CDN, load balancers',      tag: 'System Design' },
+    { title: 'News Feed System Design',    url: 'NewsFeed.html',                         desc: 'Facebook News Feed architecture, fan-out, ranking',     tag: 'System Design' },
+    { title: 'OpenClaw Tutorial',          url: 'openclaw-tutorial.html',                desc: 'AI agent framework, autonomous agents, MCP',            tag: 'Writing' },
+    { title: 'PI_MONO Explained',          url: 'PI_MONO_EXPLAINED.html',                desc: 'Monorepo architecture for agentic AI systems',          tag: 'Writing' },
+    { title: 'News Aggregator',            url: 'news-aggregator.html',                  desc: 'RSS feeds from Reuters, BBC, NBC, WSJ, Forbes',         tag: 'News' },
+    { title: 'Grok SD Interview Basic',   url: 'grok_system_design_interview_basic.pdf', desc: 'Introductory system design concepts and foundations',    tag: 'Documents' },
+    { title: 'System Design 学习指南',      url: 'system_design_学习指南.html',              desc: 'Comprehensive system design study guide (中文)',          tag: 'System Design' },
+    { title: '动手学深度学习 (D2L 中文)',     url: 'https://zh.d2l.ai/index.html',              desc: 'Interactive deep learning textbook with code and math (中文)', tag: 'Writing' },
+    { title: 'Dive into Deep Learning',   url: 'https://d2l.ai/',                           desc: 'Interactive deep learning textbook — Stanford, MIT, CMU',     tag: 'Writing' },
+    { title: 'Dive into Deep Learning PDF',url: 'https://d2l.ai/d2l-en.pdf',                desc: 'Full PDF of D2L textbook, PyTorch, NumPy, JAX',              tag: 'Documents' },
+    { title: 'NanoChat Documentation',    url: 'md-viewer.html?file=NANOCHAT_DOCUMENTATION.md', desc: 'Documentation for the NanoChat project',          tag: 'Documents' },
+];
+
+function onSearch(q) {
+    const box = document.getElementById('searchResults');
+    q = q.trim().toLowerCase();
+    if (!q) { box.classList.remove('open'); box.innerHTML = ''; return; }
+    const hits = SEARCH_INDEX.filter(item =>
+        item.title.toLowerCase().includes(q) ||
+        item.desc.toLowerCase().includes(q) ||
+        item.tag.toLowerCase().includes(q)
+    );
+    if (hits.length === 0) {
+        box.innerHTML = '<div class="no-results">No results found</div>';
+    } else {
+        box.innerHTML = hits.map(h => `
+            <a class="search-result-item" href="${h.url}">
+                <div class="sr-title">${h.title}<span class="sr-tag">${h.tag}</span></div>
+                <div class="sr-desc">${h.desc}</div>
+            </a>`).join('');
+    }
+    box.classList.add('open');
+}
+
+document.addEventListener('click', event => {
+    if (!event.target.closest('.search-wrap')) closeSearch();
+});
+document.querySelector('.search-wrap').addEventListener('focusout', event => {
+    if (!event.currentTarget.contains(event.relatedTarget)) closeSearch();
+});
+
+function closeSearch() {
+    document.getElementById('searchResults').classList.remove('open');
+}
+
+// ── PROGRESS DASHBOARD ───────────────────────────────────────────────────────
+const TRACKED_PAGES = [
+    { id: 'sd_course_en', title: 'SD Complete Course',          url: 'system_design_tutorial_en.html' },
+    { id: 'sd_course_zh', title: '系统设计完全教程',              url: 'system_design_tutorial_zh.html' },
+    { id: 'systemdesign', title: 'System Design Fundamentals', url: 'systemdesign.html' },
+    { id: 'sdq',          title: 'System Design Q&A',          url: 'sdq.html' },
+    { id: 'ddia',         title: 'DDIA Notes',                 url: 'ddia.html' },
+    { id: 'scalability',  title: 'Scalability',                url: 'scalability.html' },
+    { id: 'newsfeed',     title: 'News Feed SD',               url: 'NewsFeed.html' },
+    { id: 'ood',          title: 'OOD Interview',              url: 'OODDesign.html' },
+    { id: 'patterns',     title: 'Design Patterns',            url: 'designpatterns.html' },
+    { id: 'openclaw',     title: 'OpenClaw Tutorial',          url: 'openclaw-tutorial.html' },
+    { id: 'pimono',       title: 'PI_MONO Explained',          url: 'PI_MONO_EXPLAINED.html' },
+    { id: 'sd_guide_zh', title: 'SD 学习指南',                  url: 'system_design_学习指南.html' },
+];
+
+function renderProgress() {
+    const grid = document.getElementById('progressGrid');
+    const summary = document.getElementById('progressSummary');
+    let reviewed = 0;
+    grid.innerHTML = TRACKED_PAGES.map(p => {
+        let ts = null;
+        try { ts = localStorage.getItem('reviewed_' + p.id); } catch {}
+        const done = !!ts;
+        if (done) reviewed++;
+        const dateStr = done ? new Date(parseInt(ts)).toLocaleDateString() : 'Not reviewed yet';
+        return `<a class="progress-card" href="${p.url}">
+            <div class="progress-card-title">
+                <span>${p.title}</span>
+                ${done ? '<span class="progress-check">✓</span>' : ''}
+            </div>
+            <div class="progress-date">${dateStr}</div>
+        </a>`;
+    }).join('');
+    const pct = Math.round(reviewed / TRACKED_PAGES.length * 100);
+    summary.innerHTML = `${reviewed} of ${TRACKED_PAGES.length} topics reviewed &nbsp;
+        <span style="font-weight:600;color:var(--accent-color)">${pct}%</span>
+        <div class="progress-bar-wrap" style="max-width:300px;margin-top:6px;">
+            <div class="progress-bar-fill" style="width:${pct}%"></div>
+        </div>`;
+}
+
+renderProgress();
+// Re-render if user navigates back after reviewing a page
+window.addEventListener('focus', renderProgress);
+
+// ── DARK MODE ───────────────────────────────────────────────────────────────
+(function() {
+    const toggle = document.getElementById('themeToggle');
+    const icon = toggle.querySelector('i');
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch {}
+    if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        icon.className = 'fas fa-sun';
+    }
+    toggle.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        icon.className = isDark ? 'fas fa-moon' : 'fas fa-sun';
+        try { localStorage.setItem('theme', isDark ? 'light' : 'dark'); } catch {}
+    });
+})();
+
+// ── BACK TO TOP ─────────────────────────────────────────────────────────────
+(function() {
+    const btn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        btn.classList.toggle('visible', window.scrollY > 400);
+    });
+    btn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+})();
+
+// ── SECTION COUNT PILLS ─────────────────────────────────────────────────────
+document.querySelectorAll('.section').forEach(section => {
+    const count = section.querySelectorAll('.grid .resource-card').length;
+    const title = section.querySelector('.section-title');
+    if (count > 0 && title) {
+        const pill = document.createElement('span');
+        pill.className = 'count-pill';
+        pill.textContent = count + (count === 1 ? ' item' : ' items');
+        title.appendChild(pill);
+    }
+});
+
+// ── SCROLL REVEAL ───────────────────────────────────────────────────────────
+(function() {
+    const targets = document.querySelectorAll('.section, .featured-banner');
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                obs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+    targets.forEach(t => {
+        t.classList.add('reveal');
+        observer.observe(t);
+    });
+})();
+
+// ── ACTIVE NAV HIGHLIGHT ────────────────────────────────────────────────────
+(function() {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                navLinks.forEach(link => link.classList.remove('active'));
+                const active = document.querySelector('.nav-links a[href="#' + entry.target.id + '"]');
+                if (active) active.classList.add('active');
+            }
+        });
+    }, { rootMargin: '-20% 0px -60% 0px' });
+    sections.forEach(s => observer.observe(s));
+})();
+</script>
+</body>
+
+</html>

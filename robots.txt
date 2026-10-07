@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://haopeilin.github.io/sitemap.xml
