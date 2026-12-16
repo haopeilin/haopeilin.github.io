@@ -3,7 +3,7 @@
 ## Project Structure & Module Organization
 This repository hosts a **GitHub Pages personal website** composed primarily of static HTML and Markdown resources.
 
-- Root directory: main website pages such as `index.html`, `leetcode.html`, `systemdesign.html`, and other topic pages.
+- Root directory: main website pages such as `index.html`, `systemdesign.html`, and other topic pages.
 - Documentation sources: Markdown files like `openclaw-tutorial.md`, `grok_system_design_interview_zh.md`, and `NANOCHAT_DOCUMENTATION.md`.
 - Generated/reading pages: HTML versions such as `openclaw-tutorial.html` and `PI_MONO_EXPLAINED.html`.
 - Assets and experiments: standalone HTML demos and design notes (e.g., `designpatterns.html`, `NewsFeed.html`).
@@ -27,7 +27,7 @@ Changes pushed to the `main` branch are automatically served via GitHub Pages.
 ## Coding Style & Naming Conventions
 - **Indentation:** 2 spaces for HTML, CSS, and JavaScript.
 - **File names:** lowercase with hyphens when possible (`news-aggregator.html`).
-- **HTML pages:** descriptive topic names (`systemdesign.html`, `leetcode.html`).
+- **HTML pages:** descriptive topic names (`systemdesign.html`, `learning.html`).
 - **Markdown:** use clear headings and keep sections short for readability.
 - **JavaScript:** keep scripts small and self‑contained; avoid unnecessary dependencies.
 
