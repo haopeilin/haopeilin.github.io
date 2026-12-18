@@ -101,6 +101,7 @@ h2 { font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -1.2px
 .education strong { font-weight: 500; color: var(--ink); }
 .skills > div + div { border-top: 1px solid var(--line); padding-top: 20px; }
 .resume-preview { border: 1px solid var(--line); border-radius: 7px; background: white; }
+.resume-preview:not([open]) > object { display: none; }
 summary { cursor: pointer; padding: 20px 24px; font-size: 14px; }
 summary span { float: right; }
 .resume-preview[open] summary span { display: none; }
